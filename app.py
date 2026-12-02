@@ -305,9 +305,10 @@ if st.sidebar.button("🧹 Nuova Sessione / Pulisci", key="btn_reset_session_sid
 
 st.sidebar.divider()
 
-# Modelli Gemini configurati per l'applicazione
-MODEL_NOTES = "gemini-4-argon"
+# Modelli Gemini configurati per l'applicazione (appunti: gemini-4-neon, LaTeX: gemini-4-hydrogen, chat: gemini-3.5-flash-lite)
+MODEL_NOTES = "gemini-4-neon"
 MODEL_GENERAL = "gemini-3.5-flash-lite"
+MODEL_LATEX = "gemini-4-hydrogen"
 
 # --- INIZIALIZZAZIONE E RIPRISTINO SESSION STATE ---
 session_manager.restore_session_if_available()
@@ -406,7 +407,7 @@ def is_latex_regen_active():
             return False
     return False
 
-def trigger_background_latex_regen(model=MODEL_GENERAL):
+def trigger_background_latex_regen(model=MODEL_LATEX):
     if is_latex_regen_active():
         st.warning("⏳ Generazione LaTeX già in corso in background...")
         st.toast("⏳ Generazione LaTeX già in corso in background...", icon="⚠️")
@@ -4386,7 +4387,7 @@ else:
                                 st.session_state.testo_estratto = text_tr
 
                     if st.session_state.appunti_generati:
-                        success_lat, latex_gen = generate_latex(st.session_state.appunti_generati, model_name=MODEL_GENERAL, api_key=get_active_google_api_key())
+                        success_lat, latex_gen = generate_latex(st.session_state.appunti_generati, model_name=MODEL_LATEX, api_key=get_active_google_api_key())
                         if success_lat:
                             st.session_state.latex_generato = latex_gen
                             st.write("✅ Codice LaTeX generato con successo dagli appunti di Notion!")
@@ -4419,7 +4420,7 @@ else:
 
                     if do_latex and st.session_state.appunti_generati:
                         status.update(label="📄 Conversione appunti in codice LaTeX in corso...")
-                        success_lat, latex_gen = generate_latex(st.session_state.appunti_generati, model_name=MODEL_GENERAL, api_key=get_active_google_api_key())
+                        success_lat, latex_gen = generate_latex(st.session_state.appunti_generati, model_name=MODEL_LATEX, api_key=get_active_google_api_key())
                         if success_lat:
                             st.session_state.latex_generato = latex_gen
                             st.write("✅ Codice LaTeX generato con successo!")
